@@ -1,0 +1,10 @@
+Name:	bash
+State:	S (sleeping)
+Tgid:	50
+Pid:	50
+PPid:	40
+VmPeak:	      12 kB
+VmSize:	      12 kB
+VmHWM:	       4 kB
+VmRSS:	       4 kB
+Threads:	1

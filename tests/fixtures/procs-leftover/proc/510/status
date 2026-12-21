@@ -1,0 +1,11 @@
+Name:	node
+State:	S (sleeping)
+Tgid:	510
+Pid:	510
+PPid:	1
+VmPeak:	   84968 kB
+VmSize:	   84968 kB
+VmHWM:	   83968 kB
+VmRSS:	    2048 kB
+VmSwap:	   81920 kB
+Threads:	1

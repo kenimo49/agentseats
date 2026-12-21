@@ -1,0 +1,63 @@
+name: Bug report
+description: agentseats gives a wrong answer, crashes, or cannot measure
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Security problems go through [SECURITY.md](https://github.com/kenimo49/agentseats/blob/main/SECURITY.md), not here.
+  - type: input
+    id: version
+    attributes:
+      label: agentseats version
+      description: Output of `agentseats --version`
+      placeholder: 0.0.1
+    validations:
+      required: true
+  - type: input
+    id: kernel
+    attributes:
+      label: OS and kernel
+      description: Distribution and the output of `uname -r`
+      placeholder: Ubuntu 22.04, 5.15.0-91-generic
+    validations:
+      required: true
+  - type: dropdown
+    id: wsl
+    attributes:
+      label: Running on WSL?
+      options:
+        - No (native Linux)
+        - Yes (WSL2)
+    validations:
+      required: true
+  - type: textarea
+    id: json
+    attributes:
+      label: Output of `agentseats --json`
+      description: If it prints nothing, leave this empty and fill in the next field.
+      render: json
+    validations:
+      required: false
+  - type: textarea
+    id: error
+    attributes:
+      label: "If `agentseats --json` printed nothing: stderr and exit code"
+      description: "Paste the message on stderr (e.g. `agentseats: 測れない: ...`) and the exit code from `echo $?` run right after it."
+      placeholder: |
+        $ agentseats --json; echo $?
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+    validations:
+      required: true

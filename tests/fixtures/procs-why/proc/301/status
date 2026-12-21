@@ -1,0 +1,10 @@
+Name:	npm run dev
+State:	S (sleeping)
+Tgid:	301
+Pid:	301
+PPid:	300
+VmPeak:	     180 kB
+VmSize:	     180 kB
+VmHWM:	      60 kB
+VmRSS:	      60 kB
+Threads:	1

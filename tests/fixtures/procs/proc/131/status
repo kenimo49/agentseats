@@ -1,0 +1,10 @@
+Name:	uv
+State:	S (sleeping)
+Tgid:	131
+Pid:	131
+PPid:	130
+VmPeak:	      60 kB
+VmSize:	      60 kB
+VmHWM:	      20 kB
+VmRSS:	      20 kB
+Threads:	1

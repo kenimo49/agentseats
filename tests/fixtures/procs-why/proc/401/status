@@ -1,0 +1,10 @@
+Name:	esbuild
+State:	S (sleeping)
+Tgid:	401
+Pid:	401
+PPid:	400
+VmPeak:	      45 kB
+VmSize:	      45 kB
+VmHWM:	      15 kB
+VmRSS:	      15 kB
+Threads:	1

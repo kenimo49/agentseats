@@ -1,0 +1,429 @@
+.\" agentseats(1). Written from docs/REFERENCE.md; change both together.
+.\" Read it with: man -l contrib/man/agentseats.1
+.TH AGENTSEATS 1 2026-12-22 "agentseats 0.0.1" "User Commands"
+.SH NAME
+agentseats \- how many more coding agents this Linux / WSL2 machine can seat
+.SH SYNOPSIS
+.B agentseats
+.RB [ \-\-json ]
+.br
+.B agentseats why
+.RB [ \-\-json ]
+.br
+.B agentseats ignore
+.BR add | remove
+.I word
+.br
+.B agentseats ignore list
+.br
+.B agentseats ledger
+.RB [ \-\-json ]
+.br
+.B agentseats record
+.br
+.B agentseats completion
+.BR bash | zsh | fish
+.br
+.B agentseats
+.BR \-\-help | \-\-version
+.SH DESCRIPTION
+.B agentseats
+tells you how many more coding agents (Claude Code and the like) this machine can seat right now.
+It measures once and prints the number of free seats, then one line per indicator.
+If the machine is full, the first line gives the reasons instead.
+It reads the ledger but never writes it.
+.PP
+.RS
+.nf
+$ agentseats
+空き 2 席 (1 本 ≒ 0.9GB の見込み)
+空きメモリ: 2.6GB (緑)
+メモリの待ち: PSI 0.3% (緑)
+ディスク: 残り 48.2GB (緑)
+熱: 61℃・throttle なし (緑)
+.fi
+.RE
+.PP
+The output is in Japanese only in v0:
+.TP
+.B "空き N 席 (1 本 ≒ X の見込み)"
+N seats free (about X per agent)
+.TP
+.B "満席: ..."
+Full, followed by the reasons
+.TP
+.B 空きメモリ
+Free memory
+.RB ( MemAvailable )
+.TP
+.B メモリの待ち
+Memory wait (PSI, or
+.B pswpin
+per second)
+.TP
+.B "ディスク: 残り X"
+Disk: X free
+.TP
+.B 熱
+Heat (temperature and CPU throttling)
+.TP
+.BR 緑 " / " 黄 " / " 赤
+green / yellow / red
+.TP
+.B 取れない
+Could not be read; left out of the verdict
+.PP
+Disk is measured where you run it, so run it from the directory your agents work in.
+.PP
+Linux is the main target.
+On WSL2 agentseats sees only inside the WSL VM; temperature and throttling cannot be read there.
+It needs Python 3.10 or later, no root and no dependencies.
+.SH COMMANDS
+.TP
+.B why
+Shows what is using the memory: each Claude session with everything it started (heaviest first),
+the 5 heaviest process trees outside any session,
+candidates you could stop to free memory, and the size of
+.IR ~/.cache ,
+.IR ~/.npm ,
+.I ~/work
+and
+.IR /tmp .
+Candidates are two or more dev servers in the same git root,
+Chrome under a session open for 6 hours or more,
+orphans (dev servers, MCP servers and Chrome whose parent became PID 1 or
+.BR "systemd \-\-user" ,
+and dev servers, MCP servers, Chrome and test apps whose working directory was deleted),
+the same MCP server running in two or more sessions,
+and leftovers: a process tree of any kind whose parent became PID 1 or
+.BR "systemd \-\-user" ,
+running for an hour or more and using 100MB or more.
+A process that matches more than one of these is listed once.
+agentseats only lists them.
+.B It never stops or signals any process.
+Things you run on purpose can be left out with
+.B why.ignore
+in the configuration file (see
+.B CONFIGURATION FILE
+and
+.BR ignore );
+the candidates then end with
+.B "除外 N 本 (config.toml の why.ignore)"
+(N left out), and
+.B why \-\-json
+has the number as
+.BR ignored .
+Memory is resident memory plus swap; when part of it is in swap, the size reads
+.BR "XMB (うち swap YMB)" .
+Each directory is cut off after 10 seconds, and the sizes are cached for an hour.
+.TP
+.BI "ignore add " word
+Adds
+.I word
+to
+.B why.ignore
+in the configuration file, creating the file and its directory if needed.
+The same word is not added twice.
+Then it prints one line with what the word matches right now:
+each matching process whose ancestors do not match counts once,
+shown as the heaviest process under it (not a shell) and its pid, up to 5.
+Processes in sessions, just started or small count too;
+agentseats itself and the shell that started it do not.
+.TP
+.BI "ignore remove " word
+Removes
+.I word
+from
+.BR why.ignore .
+.TP
+.B ignore list
+Prints the words in
+.BR why.ignore ,
+one per line.
+.TP
+.B ledger
+Shows the ledger: for each command type and repo, the peak memory (median and max),
+how many times it ran, and the last day it was seen.
+.B "(セッション合計)"
+rows are whole Claude sessions; the others are single processes.
+.TP
+.B record
+Samples once and writes to the ledger.
+It is meant to be run every 10 seconds by the systemd
+.B \-\-user
+timer in
+.IR contrib/systemd/ .
+For each process and each Claude session it keeps the peak memory while it lives,
+and writes one row when it ends.
+Commands are stored as a type (program name plus first subcommand, without paths or arguments),
+never as full command lines.
+Once a minute it also writes free memory, PSI, free disk and temperature.
+Rows older than 30 days are folded into totals per type and repo.
+Each write is one SQLite transaction, so stopping it halfway leaves the ledger as it was.
+.TP
+.BR completion " " bash | zsh | fish
+Prints a completion script for the shell to standard output.
+See
+.BR EXAMPLES .
+.SH OPTIONS
+.TP
+.B \-\-json
+Prints the same content as one line of JSON, for scripts.
+With
+.BR \-\-json ,
+standard output holds nothing but the JSON.
+It can go before or after
+.B why
+and
+.BR ledger .
+For plain
+.BR agentseats ,
+the keys
+.BR seats ,
+.BR per_agent_bytes ,
+.BR level ,
+.BR reasons ,
+.B metrics
+and
+.B per_agent_sessions
+are stable; the output of
+.B why \-\-json
+and
+.B ledger \-\-json
+may change in v0.
+.TP
+.BR \-h ", " \-\-help
+Shows a one-line description and examples, for the command or the subcommand it follows.
+.TP
+.B \-\-version
+Shows the version.
+.SH HOW IT DECIDES
+.RS
+.nf
+free memory = MemAvailable \- reserve (0.5GB)
+per agent   = median peak of the Claude sessions in the ledger (last 30 days)
+              that lived 5 minutes or more,
+              0.5GB while fewer than 3 such sessions have ended
+seats       = floor(free memory / per agent), at least 0
+.fi
+.RE
+.PP
+Any red indicator means full (0 seats); any yellow one means at most 1 seat.
+An indicator that cannot be read is left out.
+.TP
+.B Free memory
+Red when it is below the reserve plus one agent.
+.TP
+.B Memory wait
+.B some avg10
+in
+.IR /proc/pressure/memory :
+yellow at 2% or more, red at 10% or more.
+Without PSI (the WSL2 kernel 5.15),
+.B pswpin
+in
+.I /proc/vmstat
+is read twice 0.5 seconds apart: yellow at 200/s or more, red at 1000/s or more.
+On WSL agentseats then also prints
+.BR "PSI なし。`wsl \-\-update` で 6.x にすると精度が上がる" .
+.TP
+.B Disk
+Free space of the current directory (on WSL, the smaller of that and
+.IR /mnt/c ):
+yellow below 20GB, red below 10GB.
+.TP
+.B Heat
+Yellow at 85\(deC or more; red if the CPU throttle count went up in the last 5 minutes.
+.SH CONFIGURATION FILE
+.I ~/.config/agentseats/config.toml
+is optional; without it agentseats works as described here and does not warn.
+For now it holds one setting, what
+.B why
+should not list as a candidate:
+.PP
+.RS
+.nf
+[why]
+# 候補に出さないもの。コマンドの型 (台帳と同じ正規化) か、cmdline の部分一致
+ignore = ["zenn preview", "probe_server.py"]
+.fi
+.RE
+.PP
+A process matches a word when its command type (normalized as in the ledger) is the word,
+or when its command line contains the word.
+Claude itself is matched by its process name only.
+Case matters.
+Words are normalized when read and when added: full-width letters, digits and spaces become half-width (NFKC),
+and spaces at both ends are removed; an empty word is dropped with a warning.
+.PP
+A matching process and all its descendants are taken out before the candidates are worked out,
+so leftovers and duplicate dev servers are measured again without them.
+They are taken out of the candidates only; sessions and the heaviest processes outside sessions still show them.
+If the file cannot be read (broken TOML, or
+.B ignore
+is not an array of strings),
+.B why
+prints one warning to standard error and leaves nothing out.
+.PP
+.B ignore add
+and
+.B ignore remove
+rewrite only
+.B "ignore = [ ... ]"
+under
+.B [why]
+(adding it when missing) and keep every other line and comment.
+An array written over several lines is rewritten on one line, so comments inside the array are lost.
+They do not write a file they cannot read.
+.PP
+On Python 3.11 and later the file is read with
+.BR tomllib .
+On Python 3.10 agentseats reads only table headers,
+keys whose value is a string or an array of strings (also over several lines, with comments and a trailing comma),
+and comments; anything else gets the warning and nothing is left out.
+.SH EXIT STATUS
+For
+.B agentseats
+without a subcommand:
+.TP
+.B 0
+2 or more seats free.
+.TP
+.B 1
+1 seat left (also the most it says while any indicator is yellow).
+.TP
+.B 2
+Full.
+.TP
+.B 3
+Could not measure, or bad arguments.
+Nothing goes to standard output and the error goes to standard error.
+.PP
+.B why
+always exits 0, even when it cannot measure.
+.B ledger
+and
+.B record
+exit 0, or 3 when they fail.
+.B ignore
+exits 0, or 3 for an empty word or when the configuration file cannot be read or written
+(it is then left as it was).
+Any command stopped with Ctrl-C exits 130 without a traceback.
+Errors go to standard error; results, including the PSI note above, go to standard output.
+.SH ENVIRONMENT
+.TP
+.B AGENTSEATS_STATE_DIR
+Directory of
+.IR ledger.sqlite .
+It wins over
+.BR XDG_STATE_HOME .
+.TP
+.B XDG_STATE_HOME
+If set to an absolute path, the ledger goes in
+.I $XDG_STATE_HOME/agentseats
+instead of
+.IR ~/.local/state/agentseats .
+A relative path is ignored.
+.TP
+.B XDG_CACHE_HOME
+If set to an absolute path, the caches go in
+.I $XDG_CACHE_HOME/agentseats
+instead of
+.IR ~/.cache/agentseats .
+A relative path is ignored.
+.TP
+.B XDG_CONFIG_HOME
+If set to an absolute path, the configuration file is
+.I $XDG_CONFIG_HOME/agentseats/config.toml
+instead of
+.IR ~/.config/agentseats/config.toml .
+A relative path is ignored.
+.TP
+.B HOME
+.I ~
+in the paths below.
+.PP
+The systemd
+.B \-\-user
+timer does not read your shell's startup files.
+If you set
+.B AGENTSEATS_STATE_DIR
+or
+.B XDG_STATE_HOME
+there, give the timer the same value too
+.RB ( Environment=
+in the service, or
+.IR ~/.config/environment.d/*.conf ),
+and run
+.BR "systemctl \-\-user daemon\-reload" .
+Otherwise
+.B record
+writes to one directory while
+.B ledger
+and
+.B agentseats
+read another.
+.SH FILES
+.TP
+.I ~/.local/state/agentseats/ledger.sqlite
+The ledger, written by
+.BR record :
+command type, repo name, peak memory, how long it ran and when it ended;
+once a minute free memory, PSI, free disk and temperature.
+.B agentseats
+and
+.B ledger
+open it read-only and never create it.
+.TP
+.I ~/.cache/agentseats/last.json
+The last CPU throttle count and when it last went up, written by
+.BR agentseats .
+.TP
+.I ~/.cache/agentseats/du.json
+The sizes of the directories measured by
+.BR why ,
+kept for an hour.
+.TP
+.I ~/.config/agentseats/config.toml
+The configuration file, read by
+.B why
+and
+.BR ignore ,
+written only by
+.B ignore add
+and
+.BR "ignore remove" .
+.PP
+agentseats sends nothing outside your machine.
+It has no network code and no telemetry, does not start other programs,
+and never reads
+.IR /proc/<pid>/environ .
+.SH EXAMPLES
+Stop a hook that starts another agent only when the machine is full:
+.PP
+.RS
+.nf
+agentseats >/dev/null
+case $? in
+  0|1) ;;
+  2)   echo "agentseats: full, not starting" >&2; exit 1 ;;
+  *)   echo "agentseats: could not judge, starting anyway" >&2 ;;
+esac
+.fi
+.RE
+.PP
+Turn on shell completion:
+.PP
+.RS
+.nf
+eval "$(agentseats completion bash)"   # in ~/.bashrc
+eval "$(agentseats completion zsh)"    # in ~/.zshrc, after compinit
+agentseats completion fish | source    # in ~/.config/fish/config.fish
+.fi
+.RE
+.SH SEE ALSO
+.BR systemctl (1),
+.BR systemd.timer (5),
+.BR environment.d (5)
+.PP
+https://github.com/kenimo49/agentseats

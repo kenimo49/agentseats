@@ -1,0 +1,10 @@
+# agentseats record を 1 回呼ぶ (agentseats-record.timer から 10 秒ごとに起こされる)。systemd --user 向け。
+# ExecStart は agentseats を入れた場所に合わせる (pip install --user / pipx なら ~/.local/bin)
+[Unit]
+Description=agentseats: 1 回サンプリングして台帳に書く
+
+[Service]
+Type=oneshot
+# ディスクの空きはこのディレクトリの statvfs で測る
+WorkingDirectory=%h
+ExecStart=%h/.local/bin/agentseats record

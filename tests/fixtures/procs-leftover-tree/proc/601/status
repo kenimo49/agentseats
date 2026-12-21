@@ -1,0 +1,11 @@
+Name:	uv
+State:	S (sleeping)
+Tgid:	601
+Pid:	601
+PPid:	600
+VmPeak:	   21480 kB
+VmSize:	   21480 kB
+VmHWM:	   20480 kB
+VmRSS:	   20480 kB
+VmSwap:	       0 kB
+Threads:	1

@@ -1,0 +1,10 @@
+Name:	chrome
+State:	S (sleeping)
+Tgid:	311
+Pid:	311
+PPid:	310
+VmPeak:	     270 kB
+VmSize:	     270 kB
+VmHWM:	      90 kB
+VmRSS:	      90 kB
+Threads:	1

@@ -1,0 +1,11 @@
+Name:	python3
+State:	S (sleeping)
+Tgid:	710
+Pid:	710
+PPid:	1
+VmPeak:	  123880 kB
+VmSize:	  123880 kB
+VmHWM:	  122880 kB
+VmRSS:	  122880 kB
+VmSwap:	       0 kB
+Threads:	1

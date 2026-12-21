@@ -1,0 +1,10 @@
+Name:	tmux: server
+State:	S (sleeping)
+Tgid:	40
+Pid:	40
+PPid:	1
+VmPeak:	      15 kB
+VmSize:	      15 kB
+VmHWM:	       5 kB
+VmRSS:	       5 kB
+Threads:	1

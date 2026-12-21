@@ -1,0 +1,10 @@
+Name:	gnome-shell
+State:	S (sleeping)
+Tgid:	30
+Pid:	30
+PPid:	20
+VmPeak:	     600 kB
+VmSize:	     600 kB
+VmHWM:	     200 kB
+VmRSS:	     200 kB
+Threads:	1

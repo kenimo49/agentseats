@@ -1,0 +1,10 @@
+Name:	claude-latest
+State:	S (sleeping)
+Tgid:	211
+Pid:	211
+PPid:	210
+VmPeak:	     750 kB
+VmSize:	     750 kB
+VmHWM:	     250 kB
+VmRSS:	     250 kB
+Threads:	1

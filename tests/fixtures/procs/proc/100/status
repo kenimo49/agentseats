@@ -1,0 +1,10 @@
+Name:	claude
+State:	S (sleeping)
+Tgid:	100
+Pid:	100
+PPid:	50
+VmPeak:	     900 kB
+VmSize:	     900 kB
+VmHWM:	     300 kB
+VmRSS:	     300 kB
+Threads:	1

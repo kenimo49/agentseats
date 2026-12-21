@@ -1,0 +1,20 @@
+# agentseats record を 10 秒ごとに呼ぶ。systemd --user 向け。入れ方:
+#   cp contrib/systemd/agentseats-record.service contrib/systemd/agentseats-record.timer ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now agentseats-record.timer
+# 台帳は ~/.local/state/agentseats/ledger.sqlite (agentseats ledger で見る)
+# XDG_STATE_HOME を変えているなら、.bashrc だけでなく ~/.config/environment.d/*.conf にも書いて
+# systemctl --user daemon-reload する (systemd --user は .bashrc を読まない)。書かないと record は
+# ~/.local/state/agentseats に書き、シェルの agentseats ledger は $XDG_STATE_HOME/agentseats を読む
+[Unit]
+Description=agentseats record を 10 秒ごとに呼ぶ
+
+[Timer]
+# OnUnitActiveSec は前回の起動から数えるので、最初の 1 回は timer が動いてから起こす
+OnActiveSec=10s
+OnUnitActiveSec=10s
+# 既定 (1 分) のままだと、まとめて遅らされて 10 秒ごとにならない
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

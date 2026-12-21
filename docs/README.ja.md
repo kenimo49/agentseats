@@ -20,6 +20,8 @@ $ agentseats
 
 状態: v0 (0.0.1)。PyPI にはまだ出していない。English: [README.md](../README.md)
 
+紹介ページ: [kenimoto.dev/ja/products/agentseats/](https://kenimoto.dev/ja/products/agentseats/) (日本語 / English / Português / Español)
+
 ## なぜ
 
 1 台でエージェントを何本か並べると、セッションごとに MCP サーバ・テスト・ブラウザ・開発サーバが立ち、セッションが終わっても残るものがある。

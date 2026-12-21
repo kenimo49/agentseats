@@ -21,6 +21,8 @@ The output is in Japanese only in v0; the [reference](docs/REFERENCE.md#agentsea
 
 Status: v0 (0.0.1), not on PyPI yet. 日本語: [docs/README.ja.md](docs/README.ja.md)
 
+Product page: [kenimoto.dev/products/agentseats/](https://kenimoto.dev/products/agentseats/) (EN / JA / PT / ES)
+
 ## Why
 
 Running a few agents in parallel on one machine is easy until it isn't: each session also starts MCP servers, test runners, browsers and dev servers,

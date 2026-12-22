@@ -1,13 +1,33 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentseats"
 version = "0.0.1"
 description = "How many more coding agents can this Linux / WSL2 machine seat?"
+readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ken Imoto" }]
+keywords = ["claude-code", "coding-agents", "memory", "psi", "linux", "wsl2", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: System :: Monitoring",
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://kenimoto.dev/products/agentseats/"
+Repository = "https://github.com/kenimo49/agentseats"
+Issues = "https://github.com/kenimo49/agentseats/issues"
+Changelog = "https://github.com/kenimo49/agentseats/blob/main/CHANGELOG.md"
 
 [project.scripts]
 agentseats = "agentseats.cli:main"

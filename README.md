@@ -4,7 +4,7 @@
 
 How many more coding agents (Claude Code and the like) can this Linux / WSL2 machine seat right now? `agentseats` answers in one line, and `agentseats why` names what is using the memory.
 
-![Agents sitting on a memory bench, next to empty seats](docs/images/hero.jpg)
+![Agents sitting on a memory bench, next to empty seats](https://raw.githubusercontent.com/kenimo49/agentseats/main/docs/images/hero.jpg)
 
 ```
 $ agentseats
@@ -17,9 +17,9 @@ $ agentseats
 
 Full (`満席`) because the disk has only 3.2GB left, even though memory is fine (`緑` = green).
 When there is room, the first line reads `空き 2 席 (1 本 ≒ 0.9GB の見込み)`: 2 seats free, about 0.9GB per agent.
-The output is in Japanese only in v0; the [reference](docs/REFERENCE.md#agentseats) has a table of the words.
+The output is in Japanese only in v0; the [reference](https://github.com/kenimo49/agentseats/blob/main/docs/REFERENCE.md#agentseats) has a table of the words.
 
-Status: v0 (0.0.1), not on PyPI yet. 日本語: [docs/README.ja.md](docs/README.ja.md)
+Status: v0 (0.0.1), not on PyPI yet. 日本語: [docs/README.ja.md](https://github.com/kenimo49/agentseats/blob/main/docs/README.ja.md)
 
 Product page: [kenimoto.dev/products/agentseats/](https://kenimoto.dev/products/agentseats/) (EN / JA / PT / ES)
 
@@ -44,7 +44,7 @@ agentseats --version
 ```
 
 Linux (main target) or WSL2, Python 3.10 or later, no root, no dependencies. `pip install --user git+…` works too.
-Shell completion, the man page and the WSL details are in the [reference](docs/REFERENCE.md#install).
+Shell completion, the man page and the WSL details are in the [reference](https://github.com/kenimo49/agentseats/blob/main/docs/REFERENCE.md#install).
 
 To learn the real size of an agent on your machine, also run the ledger timer (systemd `--user`, every 10 seconds):
 
@@ -86,7 +86,7 @@ $ agentseats why
   ~/.cache  12.4GB
 ```
 
-Every line, option and file is described in the [reference](docs/REFERENCE.md#usage) and `man agentseats`.
+Every line, option and file is described in the [reference](https://github.com/kenimo49/agentseats/blob/main/docs/REFERENCE.md#usage) and `man agentseats`.
 
 ## Exit codes
 
@@ -122,26 +122,26 @@ Then any red indicator makes it full and any yellow caps it at 1 seat:
 | Disk free where you run it | < 20GB | < 10GB |
 | Heat | ≥ 85℃ | CPU throttling in the last 5 minutes |
 
-Thresholds, the WSL fallback (no PSI) and the JSON format are in the [reference](docs/REFERENCE.md#how-it-decides).
+Thresholds, the WSL fallback (no PSI) and the JSON format are in the [reference](https://github.com/kenimo49/agentseats/blob/main/docs/REFERENCE.md#how-it-decides).
 
 ## Privacy
 
 agentseats has no network code and no telemetry. It reads `/proc`, `/sys` and file sizes, never `/proc/<pid>/environ`,
 and the ledger keeps command types and repo names, not full command lines or prompts.
-What it reads and writes: [Files and privacy](docs/REFERENCE.md#files-and-privacy). To remove it: [Uninstall](docs/REFERENCE.md#uninstall).
+What it reads and writes: [Files and privacy](https://github.com/kenimo49/agentseats/blob/main/docs/REFERENCE.md#files-and-privacy). To remove it: [Uninstall](https://github.com/kenimo49/agentseats/blob/main/docs/REFERENCE.md#uninstall).
 
 ## Docs
 
-- [Reference](docs/REFERENCE.md): every command, output word, threshold, file and environment variable
-- [`man agentseats`](contrib/man/agentseats.1)
-- [Design notes](docs/DESIGN.md) (Japanese; also describes plans v0 does not have)
-- [CHANGELOG](CHANGELOG.md)
-- For Claude Code: [`.claude/skills/agentseats/SKILL.md`](.claude/skills/agentseats/SKILL.md) tells an agent when to check seats and to ask before adding to `ignore`
+- [Reference](https://github.com/kenimo49/agentseats/blob/main/docs/REFERENCE.md): every command, output word, threshold, file and environment variable
+- [`man agentseats`](https://github.com/kenimo49/agentseats/blob/main/contrib/man/agentseats.1)
+- [Design notes](https://github.com/kenimo49/agentseats/blob/main/docs/DESIGN.md) (Japanese; also describes plans v0 does not have)
+- [CHANGELOG](https://github.com/kenimo49/agentseats/blob/main/CHANGELOG.md)
+- For Claude Code: [`.claude/skills/agentseats/SKILL.md`](https://github.com/kenimo49/agentseats/blob/main/.claude/skills/agentseats/SKILL.md) tells an agent when to check seats and to ask before adding to `ignore`
 
 ## Contributing, security and license
 
-- Bugs and feature requests: [GitHub issues](https://github.com/kenimo49/agentseats/issues). How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md)
-- Security problems: [SECURITY.md](SECURITY.md) (please report privately)
-- License: [MIT](LICENSE)
+- Bugs and feature requests: [GitHub issues](https://github.com/kenimo49/agentseats/issues). How to contribute: [CONTRIBUTING.md](https://github.com/kenimo49/agentseats/blob/main/CONTRIBUTING.md), [Code of Conduct](https://github.com/kenimo49/agentseats/blob/main/CODE_OF_CONDUCT.md)
+- Security problems: [SECURITY.md](https://github.com/kenimo49/agentseats/blob/main/SECURITY.md) (please report privately)
+- License: [MIT](https://github.com/kenimo49/agentseats/blob/main/LICENSE)
 
 Made by [kenimo49](https://github.com/kenimo49) / Propel-Lab LLC.

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.1] - 2026-12-22
+
 ### Changed
 
 - The README (and `docs/README.ja.md`) is now a short introduction; every detail moved, unchanged, to `docs/REFERENCE.md` and `docs/REFERENCE.ja.md`.
@@ -57,4 +59,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The median per agent now counts only sessions that lived 5 minutes (300 seconds) or more, still falling back to 0.5GB below 3 of them;
   `agentseats ledger` still lists every session. `agentseats --json` adds `per_agent_sessions`, how many sessions the median came from (0 with the default 0.5GB).
 
-[Unreleased]: https://github.com/kenimo49/agentseats/commits/main
+[Unreleased]: https://github.com/kenimo49/agentseats/compare/v0.0.1...HEAD
+[0.0.1]: https://github.com/kenimo49/agentseats/releases/tag/v0.0.1

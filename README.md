@@ -19,6 +19,12 @@ Full (`満席`) because the disk has only 3.2GB left, even though memory is fine
 When there is room, the first line reads `空き 2 席 (1 本 ≒ 0.9GB の見込み)`: 2 seats free, about 0.9GB per agent.
 The output is in Japanese only in v0; the [reference](https://github.com/kenimo49/agentseats/blob/main/docs/REFERENCE.md#agentseats) has a table of the words.
 
+<details><summary>A recorded run (vhs)</summary>
+
+![agentseats, echo $? and --json on a real machine](https://raw.githubusercontent.com/kenimo49/agentseats/main/docs/images/demo.gif)
+
+</details>
+
 Status: v0 (0.0.1), not on PyPI yet. 日本語: [docs/README.ja.md](https://github.com/kenimo49/agentseats/blob/main/docs/README.ja.md)
 
 Product page: [kenimoto.dev/products/agentseats/](https://kenimoto.dev/products/agentseats/) (EN / JA / PT / ES)
@@ -123,6 +129,17 @@ Then any red indicator makes it full and any yellow caps it at 1 seat:
 | Heat | ≥ 85℃ | CPU throttling in the last 5 minutes |
 
 Thresholds, the WSL fallback (no PSI) and the JSON format are in the [reference](https://github.com/kenimo49/agentseats/blob/main/docs/REFERENCE.md#how-it-decides).
+
+## Speed and weight
+
+Measured on the author's machine (Linux, 8 cores, 7.6GB RAM, Python 3.10):
+
+| | Time |
+|---|---|
+| `agentseats` (Python start-up included) | 38ms |
+| `agentseats why` (directory sizes cached) | 60ms |
+| `agentseats why` (first run, measures directory sizes; cached for 1 hour) | about 10 seconds |
+| `agentseats record` (the timer, every 10 seconds) | about 60ms of CPU per run, 0.6% of one core |
 
 ## Privacy
 

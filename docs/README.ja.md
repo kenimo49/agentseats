@@ -18,6 +18,12 @@ $ agentseats
 メモリは空いている (緑) が、ディスクの残りが 3.2GB なので満席。
 空きがあるときは 1 行目が `空き 2 席 (1 本 ≒ 0.9GB の見込み)` になる。
 
+<details><summary>実機での実行の録画 (vhs)</summary>
+
+![実機での agentseats、echo $?、--json](images/demo.gif)
+
+</details>
+
 状態: v0 (0.0.1)。PyPI にはまだ出していない。English: [README.md](../README.md)
 
 紹介ページ: [kenimoto.dev/ja/products/agentseats/](https://kenimoto.dev/ja/products/agentseats/) (日本語 / English / Português / Español)
@@ -122,6 +128,17 @@ agentseats が無い・測れないときは止めずに進む (fail open)。
 | 熱 | ≥ 85℃ | 直近 5 分に CPU の throttle |
 
 閾値・WSL での代わり (PSI なし)・JSON の形は [リファレンス](REFERENCE.ja.md#判定のしかた-how-it-decides)。
+
+## 速さと重さ
+
+作者の機械 (Linux、8 コア、RAM 7.6GB、Python 3.10) で測った値。
+
+| | 時間 |
+|---|---|
+| `agentseats` (Python の起動込み) | 38ms |
+| `agentseats why` (ディレクトリの大きさがキャッシュ済み) | 60ms |
+| `agentseats why` (初回。ディレクトリの大きさを測る。1 時間キャッシュ) | 約 10 秒 |
+| `agentseats record` (timer、10 秒ごと) | 1 回あたり CPU 約 60ms、1 コアの 0.6% |
 
 ## プライバシー
 

@@ -24,7 +24,7 @@ $ agentseats
 
 </details>
 
-状態: v0 (0.0.1)。PyPI にはまだ出していない。English: [README.md](../README.md)
+状態: v0 (0.0.1)。[PyPI](https://pypi.org/project/agentseats/) で配布している。English: [README.md](../README.md)
 
 紹介ページ: [kenimoto.dev/ja/products/agentseats/](https://kenimoto.dev/ja/products/agentseats/) (日本語 / English / Português / Español)
 
@@ -44,11 +44,11 @@ agentseats がすることは 3 つ。
 ## 入れ方
 
 ```sh
-pipx install git+https://github.com/kenimo49/agentseats
+pipx install agentseats
 agentseats --version
 ```
 
-Linux (主) か WSL2、Python 3.10 以上、root 不要、依存なし。`pip install --user git+…` でもよい。
+Linux (主) か WSL2、Python 3.10 以上、root 不要、依存なし。`pip install --user agentseats` でもよい。
 シェル補完・man ページ・WSL の細かい点は [リファレンス](REFERENCE.ja.md#入れ方-install)。
 
 エージェント 1 本の実際の大きさを覚えさせるなら、台帳の timer (systemd `--user`、10 秒ごと) も入れる。

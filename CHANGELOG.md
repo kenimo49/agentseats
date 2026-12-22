@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The README (and `docs/README.ja.md`) is now a short introduction; every detail moved, unchanged, to `docs/REFERENCE.md` and `docs/REFERENCE.ja.md`.
+- `pyproject.toml` has the PyPI metadata (readme, license, project URLs), and the README links are absolute so they work on PyPI.
+- Publishing a GitHub Release builds the wheel and sdist, signs them with build provenance, attaches them to the release and uploads them to PyPI (trusted publishing). CodeQL runs on pushes and pull requests.
 
 ### Added
 

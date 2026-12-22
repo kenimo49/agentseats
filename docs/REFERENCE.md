@@ -20,13 +20,13 @@ On WSL it also prints ``PSI なし。`wsl --update` で 6.x にすると精度�
 ## Install
 
 ```sh
-pipx install git+https://github.com/kenimo49/agentseats
+pipx install agentseats
 ```
 
 or
 
 ```sh
-pip install --user git+https://github.com/kenimo49/agentseats
+pip install --user agentseats
 ```
 
 Both put the `agentseats` command in `~/.local/bin`. Check it with `agentseats --version`.
@@ -461,13 +461,13 @@ If you added `agentseats completion` to your shell's startup file, remove that l
 To go back to an earlier version:
 
 ```sh
-pipx install --force git+https://github.com/kenimo49/agentseats@<tag>
+pipx install --force agentseats==<version>
 ```
 
 or, with pip:
 
 ```sh
-pip install --user --force-reinstall git+https://github.com/kenimo49/agentseats@<tag>
+pip install --user --force-reinstall agentseats==<version>
 ```
 
-No version has been tagged yet. Until then, use a commit hash in place of `<tag>`.
+Versions are listed on [PyPI](https://pypi.org/project/agentseats/#history) and in the [CHANGELOG](../CHANGELOG.md).

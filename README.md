@@ -25,7 +25,7 @@ The output is in Japanese only in v0; the [reference](https://github.com/kenimo4
 
 </details>
 
-Status: v0 (0.0.1), not on PyPI yet. 日本語: [docs/README.ja.md](https://github.com/kenimo49/agentseats/blob/main/docs/README.ja.md)
+Status: v0 (0.0.1), [on PyPI](https://pypi.org/project/agentseats/). 日本語: [docs/README.ja.md](https://github.com/kenimo49/agentseats/blob/main/docs/README.ja.md)
 
 Product page: [kenimoto.dev/products/agentseats/](https://kenimoto.dev/products/agentseats/) (EN / JA / PT / ES)
 
@@ -45,11 +45,11 @@ It only reads. It never stops a process, and it sends nothing anywhere.
 ## Install
 
 ```sh
-pipx install git+https://github.com/kenimo49/agentseats
+pipx install agentseats
 agentseats --version
 ```
 
-Linux (main target) or WSL2, Python 3.10 or later, no root, no dependencies. `pip install --user git+…` works too.
+Linux (main target) or WSL2, Python 3.10 or later, no root, no dependencies. `pip install --user agentseats` works too.
 Shell completion, the man page and the WSL details are in the [reference](https://github.com/kenimo49/agentseats/blob/main/docs/REFERENCE.md#install).
 
 To learn the real size of an agent on your machine, also run the ledger timer (systemd `--user`, every 10 seconds):

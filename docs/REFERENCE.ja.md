@@ -20,13 +20,13 @@ WSL では ``PSI なし。`wsl --update` で 6.x にすると精度が上がる`
 ## 入れ方 (Install)
 
 ```sh
-pipx install git+https://github.com/kenimo49/agentseats
+pipx install agentseats
 ```
 
 または
 
 ```sh
-pip install --user git+https://github.com/kenimo49/agentseats
+pip install --user agentseats
 ```
 
 どちらも `agentseats` コマンドを `~/.local/bin` に置く。`agentseats --version` で確かめる。
@@ -446,13 +446,13 @@ rm -f ~/.local/share/man/man1/agentseats.1
 ## 前の版に戻す (Rollback)
 
 ```sh
-pipx install --force git+https://github.com/kenimo49/agentseats@<tag>
+pipx install --force agentseats==<version>
 ```
 
 pip なら:
 
 ```sh
-pip install --user --force-reinstall git+https://github.com/kenimo49/agentseats@<tag>
+pip install --user --force-reinstall agentseats==<version>
 ```
 
-まだ版の tag は 1 つも無い。それまでは `<tag>` の代わりに commit のハッシュを使う。
+版の一覧は [PyPI](https://pypi.org/project/agentseats/#history) と [CHANGELOG](../CHANGELOG.md) にある。

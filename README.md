@@ -27,7 +27,7 @@ The output is in Japanese only in v0; the [reference](https://github.com/kenimo4
 
 Status: v0 (0.0.1), [on PyPI](https://pypi.org/project/agentseats/). 日本語: [docs/README.ja.md](https://github.com/kenimo49/agentseats/blob/main/docs/README.ja.md)
 
-Product page: [kenimoto.dev/products/agentseats/](https://kenimoto.dev/products/agentseats/) (EN / JA / PT / ES)
+Product page (the seat rule, thresholds and why): [kenimoto.dev/products/agentseats/](https://kenimoto.dev/products/agentseats/?utm_source=github&utm_medium=readme&utm_campaign=agentseats) (EN / JA / PT / ES)
 
 ## Why
 
